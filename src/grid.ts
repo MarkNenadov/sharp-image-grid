@@ -36,5 +36,39 @@ export async function createGrid(
     throw new Error("quality must be between 1 and 100");
   }
 
-  throw new Error("not implemented");
+  const cellWidth = options?.cellWidth ?? DEFAULTS.cellWidth;
+  const cellHeight = options?.cellHeight ?? DEFAULTS.cellHeight;
+  const gap = options?.gap ?? DEFAULTS.gap;
+  const background = options?.background ?? DEFAULTS.background;
+
+  const rows = Math.ceil(images.length / cols);
+  const canvasWidth = cols * cellWidth + (cols + 1) * gap;
+  const canvasHeight = rows * cellHeight + (rows + 1) * gap;
+
+  const composites = await Promise.all(
+    images.map(async (buf, i) => {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const resized = await sharpLib(buf)
+        .resize(cellWidth, cellHeight, { fit: "contain", background })
+        .toBuffer();
+      return {
+        input: resized,
+        left: gap + col * (cellWidth + gap),
+        top: gap + row * (cellHeight + gap),
+      };
+    }),
+  );
+
+  return sharpLib({
+    create: {
+      width: canvasWidth,
+      height: canvasHeight,
+      channels: 3,
+      background,
+    },
+  })
+    .composite(composites)
+    .jpeg({ quality })
+    .toBuffer();
 }
