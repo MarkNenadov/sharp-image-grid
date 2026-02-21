@@ -48,7 +48,7 @@ await writeFile("grid.jpg", grid);
 
 **Returns:** `Promise<Buffer>` — JPEG image buffer.
 
-Each image is resized with `fit: "contain"` into its cell, centered, with `background` filling any letterbox space. Rows are derived automatically from `images.length` and `cols`. Incomplete last rows are filled with background color.
+Each image is resized with `fit: "contain"` into its cell (centered by sharp's default), with `background` filling any letterbox space. Rows are derived automatically from `images.length` and `cols`. Incomplete last rows are filled with background color. Output is always JPEG regardless of input format.
 
 ## Real-world example
 
