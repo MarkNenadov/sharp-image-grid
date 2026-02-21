@@ -5,13 +5,19 @@
   "type": "module",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
-      "require": "./dist/index.cjs",
-      "types": "./dist/index.d.ts"
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
   "main": "./dist/index.cjs",
   "types": "./dist/index.d.ts",
+  "license": "MIT",
+  "keywords": ["sharp", "image", "grid", "composite", "collage"],
+  "author": "",
   "files": ["dist"],
   "scripts": {
     "build": "tsup",
