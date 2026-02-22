@@ -17,7 +17,11 @@
   "types": "./dist/index.d.ts",
   "license": "MIT",
   "keywords": ["sharp", "image", "grid", "composite", "collage"],
-  "author": "",
+  "author": "Mark Nenadov",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MarkNenadov/sharp-image-grid"
+  },
   "files": ["dist"],
   "scripts": {
     "build": "tsup",
